@@ -1,11 +1,11 @@
 #!/bin/sh
-#v1.5 2026.06.04 17:16
+#v1.6 2026.12.13
 
 set -eu
 
 # Default package URL and installation paths.
-DMG_URL_ARM64="https://cdn.ego.app/setup/macos/arm64/egolite-fHoqgZ74bOEM.dmg"
-DMG_URL_X64="https://cdn.ego.app/setup/macos/x64/egolite-fHoqgZ74bOEM.dmg"
+DMG_URL_ARM64="https://cdn.ego.app/setup/macos/arm64/egolite-Y7MbxKIuhzFB.dmg"
+DMG_URL_X64="https://cdn.ego.app/setup/macos/x64/egolite-Y7MbxKIuhzFB.dmg"
 APP_NAME="ego lite"
 APP_BUNDLE_NAME="$APP_NAME.app"
 APP_PATH="/Applications/$APP_BUNDLE_NAME"
@@ -67,10 +67,30 @@ cleanup() {
 	fi
 }
 
-strip_quarantine_attributes() {
+# The installer signs as this organization (the Windows installer checks the
+# same name). A download that is unsigned, altered, or signed by someone else
+# is refused before anything is installed.
+SIGNER_NAME="CITRO LABS PTE. LIMITED."
+
+assert_app_signature() {
 	app_path="$1"
-	run_with_sudo_if_needed xattr -dr com.apple.quarantine "$app_path" \
-		>/dev/null 2>&1 || true
+	codesign --verify --deep --strict "$app_path" >/dev/null 2>&1 ||
+		die "signature check failed for $APP_NAME; the download may be damaged or changed. Download it again from https://lite.ego.app/"
+	spctl --assess --type execute "$app_path" >/dev/null 2>&1 ||
+		die "macOS does not accept $APP_NAME as a signed and notarized app. Download it again from https://lite.ego.app/"
+	signer=$(codesign -dv --verbose=4 "$app_path" 2>&1 |
+		sed -n 's/^Authority=Developer ID Application: //p' | head -n 1)
+	case "$signer" in
+	"$SIGNER_NAME"*) ;;
+	*) die "publisher mismatch for $APP_NAME. Expected $SIGNER_NAME. Download it from https://lite.ego.app/" ;;
+	esac
+}
+
+assert_pkg_signature() {
+	pkg_path="$1"
+	pkgutil --check-signature "$pkg_path" 2>&1 | grep -F "$SIGNER_NAME" \
+		>/dev/null ||
+		die "package signature check failed for $APP_NAME. Expected publisher $SIGNER_NAME. Download it from https://lite.ego.app/"
 }
 
 trap cleanup EXIT HUP INT TERM
@@ -182,10 +202,8 @@ install_ego_lite() {
 		find_ego_browser_in_app "$staged_app" >/dev/null ||
 			die "installed $APP_NAME does not contain $EGO_BROWSER_HELPER_NAME"
 
-		# Strip quarantine attributes to prevent Gatekeeper from blocking the first launch.
-		log "Removing quarantine attributes from $APP_NAME ..."
-		xattr -dr com.apple.quarantine "$staged_app" \
-			>/dev/null 2>&1 || true
+		# Verify the signature before this copy gets near /Applications or sudo.
+		assert_app_signature "$staged_app"
 
 		if [ -d "$APP_PATH" ]; then
 			run_with_sudo_if_needed rm -rf "$APP_PATH" ||
@@ -203,6 +221,7 @@ install_ego_lite() {
 	)
 
 	if [ -n "$pkg_in_dmg" ]; then
+		assert_pkg_signature "$pkg_in_dmg"
 		log "Installing $APP_NAME package ..."
 		run_with_sudo_if_needed installer -pkg "$pkg_in_dmg" -target / ||
 			die "failed to install $APP_NAME package"
@@ -224,7 +243,6 @@ main() {
 			die "$APP_NAME install completed, but app was not found"
 	fi
 
-	strip_quarantine_attributes "$installed_app_path"
 	cleanup
 
 	log "Launching $APP_NAME ..."
