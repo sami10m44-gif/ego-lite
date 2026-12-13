@@ -8,7 +8,7 @@ The install script lives at `scripts/install.sh` in this skill and supports macO
 
 - Download the ego lite installer (a DMG) for your CPU architecture (arm64 / x64).
 - Install `ego lite.app` to `/Applications` (falling back to `~/Applications` when needed).
-- Strip the quarantine attribute to keep Gatekeeper from blocking the first launch.
+- Check that the app is signed and notarized by CITRO LABS PTE. LIMITED before installing it. If the check fails, the script stops and installs nothing.
 - After installing, launch the `ego lite` app.
 
 Run the script (use the script's actual path under this skill's directory):
@@ -55,5 +55,5 @@ Then return to the user's original task, as `install.md` describes.
 ## Troubleshooting
 
 - **Download failed**: the script retries 3 times automatically; if it still fails, it's usually a network issue — have the user check their network and retry.
-- **Gatekeeper still blocks it**: the script already tries to strip quarantine; if the first launch is still blocked, have the user allow ego lite manually under System Settings → Privacy & Security.
+- **Signature check failed**: the download may be damaged or changed. Do not work around it. Have the user download ego lite again from https://lite.ego.app/ and retry.
 - **Command still unavailable after onboarding**: confirm `~/.local/bin` is on the PATH (see above). Otherwise have the user reopen ego lite, finish onboarding, and retry.
