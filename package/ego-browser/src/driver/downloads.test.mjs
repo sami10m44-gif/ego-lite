@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, statSync } from "node:fs";
 import {
   access,
   mkdtemp,
@@ -591,3 +591,15 @@ test("disposing the SDK removes only this process's download files", async () =>
 test.after(async () => {
   await rm(stateDir, { recursive: true, force: true });
 });
+
+test(
+  "the shared download directory is private to the user",
+  {
+    skip: process.platform === "win32",
+  },
+  () => {
+    downloadDirectory();
+    assert.equal(statSync(sharedDirectory).mode & 0o077, 0);
+    assert.equal(statSync(join(sharedDirectory, "waiters")).mode & 0o077, 0);
+  },
+);
