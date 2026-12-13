@@ -47,22 +47,6 @@ export function runtimeRegressionCase() {
     /* js rejects invalid input types (neither string nor function). */
     await assertRejectsAny(() => js(123), "js rejects non-string/function input");
 
-    /* serverFetch returns the body and respects exact content length. */
-    const bytes = await serverFetch(baseUrl + "/api/bytes?n=4096", { timeout: 5 });
-    assertEqual(bytes.length, 4096, "serverFetch returns a body of the exact requested length");
-
-    /* serverFetch / browserFetch surface 4xx HTTP errors (official only covers 500). */
-    await assertRejects(
-      () => serverFetch(baseUrl + "/api/status?code=404", { timeout: 5 }),
-      "HTTP 404",
-      "serverFetch reports 4xx HTTP errors"
-    );
-    await assertRejects(
-      () => browserFetch("/api/status?code=404", { timeout: 5 }),
-      "HTTP 404",
-      "browserFetch reports 4xx HTTP errors"
-    );
-
     /* waitForLoad blocks until a slow-arriving document loads. Navigates away, so
        keep this last. */
     const slowStart = Date.now();

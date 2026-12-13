@@ -46,8 +46,6 @@ export function helperSurfaceCase() {
       "waitForLoad",
       "waitForElement",
       "waitForNetworkIdle",
-      "serverFetch",
-      "browserFetch",
       "cdp",
       "js",
       "help",

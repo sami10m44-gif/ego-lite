@@ -104,7 +104,7 @@ export function observationCase() {
     assert(rawScreenshotStat.size > 0, "captureScreenshot supports raw clips");
 
     await cdp("Network.enable");
-    await browserFetch("/api/text", { timeout: 5 });
+    await js("fetch('/api/text'); return true;");
     const events = await drainEvents();
     assert(Array.isArray(events), "drainEvents returns an array");
     const eventsAfterDrain = await drainEvents();

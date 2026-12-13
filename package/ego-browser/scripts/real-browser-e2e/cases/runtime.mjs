@@ -21,69 +21,6 @@ export function runtimeCase() {
       "waitForElement visible:true rejects hidden elements"
     );
 
-    const serverText = await serverFetch(baseUrl + "/api/text", { timeout: 5 });
-    assertEqual(serverText, "server text fixture", "serverFetch reads fixture API");
-
-    const serverEcho = await serverFetch(baseUrl + "/api/echo", {
-      method: "POST",
-      body: "payload",
-      timeout: 5,
-    });
-    assertEqual(serverEcho, "echo:POST:payload", "serverFetch sends method and body");
-
-    const serverHeader = await serverFetch(baseUrl + "/api/header", {
-      headers: { "x-e2e": "server-header" },
-      timeout: 5,
-    });
-    assertEqual(serverHeader, "server-header", "serverFetch sends custom headers");
-
-    const serverRedirect = await serverFetch(baseUrl + "/api/redirect", { timeout: 5 });
-    assertEqual(serverRedirect, "server text fixture", "serverFetch follows redirects");
-
-    await assertRejectsAny(
-      () => serverFetch(baseUrl + "/api/slow?ms=1200&case=server-timeout-" + Date.now(), { timeout: 0.05 }),
-      "serverFetch honors timeout"
-    );
-
-    await assertRejects(
-      () => serverFetch(baseUrl + "/api/error", { timeout: 5 }),
-      "HTTP 500",
-      "serverFetch reports HTTP errors"
-    );
-
-    const browserText = await browserFetch("/api/text", { timeout: 5 });
-    assertEqual(browserText, "server text fixture", "browserFetch reads fixture API");
-
-    const browserEcho = await browserFetch("/api/echo", {
-      method: "POST",
-      body: "browser-payload",
-      timeout: 5,
-    });
-    assertEqual(browserEcho, "echo:POST:browser-payload", "browserFetch sends method and body");
-
-    const browserHeader = await browserFetch("/api/header", {
-      headers: { "x-e2e": "browser-header" },
-      timeout: 5,
-    });
-    assertEqual(browserHeader, "browser-header", "browserFetch sends custom headers");
-
-    const browserRedirect = await browserFetch("/api/redirect", { timeout: 5 });
-    assertEqual(browserRedirect, "server text fixture", "browserFetch follows redirects");
-
-    const browserAbsolute = await browserFetch(baseUrl + "/api/text", { timeout: 5 });
-    assertEqual(browserAbsolute, "server text fixture", "browserFetch accepts absolute URLs");
-
-    await assertRejectsAny(
-      () => browserFetch("/api/slow?ms=1200&case=browser-timeout-" + Date.now(), { timeout: 0.05 }),
-      "browserFetch honors timeout"
-    );
-
-    await assertRejects(
-      () => browserFetch("/api/error", { timeout: 5 }),
-      "HTTP 500",
-      "browserFetch reports HTTP errors"
-    );
-
     await cdp("Network.enable");
     await js(
       "window.__slowText = '';" +
