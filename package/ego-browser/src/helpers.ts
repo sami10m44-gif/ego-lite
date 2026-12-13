@@ -15,7 +15,6 @@ import * as nav from "./driver/nav.js";
 import * as observe from "./driver/observe.js";
 import * as waits from "./driver/waits.js";
 import * as files from "./driver/files.js";
-import { browserFetch, serverFetch } from "./http.js";
 import {
   captureTaskSpaceUserBoundary,
   createTaskSpaceHandle,
@@ -69,7 +68,6 @@ export {
   waitForNetworkIdle,
 } from "./driver/waits.js";
 export { uploadFile } from "./driver/files.js";
-export { browserFetch, serverFetch } from "./http.js";
 
 /**
  * List Agent-owned and user-owned spaces exposed by ego lite.
@@ -771,8 +769,6 @@ export function helperContext(
     ...files,
     cdp,
     js,
-    serverFetch,
-    browserFetch,
     profiles,
     listTaskSpaces,
     switchTaskSpace,

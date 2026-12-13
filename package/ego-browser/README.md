@@ -63,7 +63,6 @@ src/
     load.ts              waitForLoad and load orchestration
     waits.ts             waitForElement, waitForNetworkIdle, wait
     files.ts             uploadFile
-  http.ts                serverFetch, browserFetch
   cdp-eval.ts            cdp() and js() raw eval
 scripts/
   build.mjs              esbuild bundling

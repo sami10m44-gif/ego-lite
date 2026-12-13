@@ -8,9 +8,9 @@ export function environmentCase() {
     const artifactStat = await stat(artifactDir);
     assert(artifactStat.isDirectory(), "artifact directory exists");
 
-    const healthText = await serverFetch(baseUrl + "/healthz", { timeout: 5 });
+    const healthText = await (await fetch(baseUrl + "/healthz")).text();
     const health = JSON.parse(healthText);
-    assertEqual(health.ok, true, "fixture health endpoint is ok through serverFetch");
+    assertEqual(health.ok, true, "fixture health endpoint is ok");
     assertEqual(health.taskName, taskName, "fixture health endpoint carries the current task name");
 
     const task = await useOrCreateTaskSpace(taskName);
@@ -24,11 +24,7 @@ export function environmentCase() {
     assertIncludes(info.url, baseUrl + "/", "environment page URL is fixture root");
     assert(info.w > 0 && info.h > 0, "environment viewport is usable");
 
-    const browserHealthText = await browserFetch("/healthz", { timeout: 5 });
-    const browserHealth = JSON.parse(browserHealthText);
-    assertEqual(browserHealth.ok, true, "fixture health endpoint is ok through browserFetch");
-
-    const jsonText = await serverFetch(baseUrl + "/api/json", { timeout: 5 });
+    const jsonText = await (await fetch(baseUrl + "/api/json")).text();
     assertEqual(JSON.parse(jsonText).value, "json fixture", "JSON fixture route is deterministic");
 
     const runtimeProbe = await cdp("Runtime.evaluate", {
