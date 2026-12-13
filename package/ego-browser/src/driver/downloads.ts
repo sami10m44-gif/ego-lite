@@ -71,7 +71,11 @@ const activeDownloadTargets = new Set<string>();
 export function downloadDirectory(): string {
   if (sharedDirectory) return sharedDirectory;
   const directory = join(runtimeStateDir(), "downloads");
-  mkdirSync(join(directory, WAITERS_DIRECTORY), { recursive: true });
+  // Downloaded files are private to this user, like the Page ledgers.
+  mkdirSync(join(directory, WAITERS_DIRECTORY), {
+    recursive: true,
+    mode: 0o700,
+  });
   removeStaleFiles(directory);
   sharedDirectory = directory;
   return directory;

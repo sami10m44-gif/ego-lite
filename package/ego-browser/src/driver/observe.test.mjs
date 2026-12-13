@@ -315,6 +315,49 @@ test("captureScreenshot without a path falls back to tmpdir", async () => {
   }
 });
 
+test("captureScreenshot without a path creates the file exclusively and owner-only, retrying a taken name", async () => {
+  const calls = [];
+  const restore = setOverrides({
+    async writeFile(path, _bytes, options) {
+      calls.push({ path, options });
+      if (calls.length === 1) {
+        throw Object.assign(new Error("exists"), { code: "EEXIST" });
+      }
+    },
+  });
+  try {
+    await withCdpRuntime(async () => {
+      const written = await captureScreenshot();
+      assert.equal(written, calls[1].path);
+      assert.notEqual(calls[0].path, calls[1].path);
+    });
+    for (const call of calls) {
+      assert.deepEqual(call.options, { flag: "wx", mode: 0o600 });
+    }
+  } finally {
+    restore();
+  }
+});
+
+test("captureScreenshot with an explicit path keeps overwriting it", async () => {
+  const calls = [];
+  const restore = setOverrides({
+    async writeFile(path, _bytes, options) {
+      calls.push({ path, options });
+    },
+  });
+  try {
+    await withCdpRuntime(async () => {
+      await captureScreenshot("/tmp/ego-explicit-shot.png");
+    });
+    assert.deepEqual(calls, [
+      { path: "/tmp/ego-explicit-shot.png", options: undefined },
+    ]);
+  } finally {
+    restore();
+  }
+});
+
 test("captureScreenshot rejects a relative EGO_BROWSER_OUTPUT_DIR", async () => {
   const previous = globalThis.EGO_BROWSER_OUTPUT_DIR;
   globalThis.EGO_BROWSER_OUTPUT_DIR = "shots";

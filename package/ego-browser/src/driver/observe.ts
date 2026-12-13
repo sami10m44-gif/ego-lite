@@ -151,7 +151,7 @@ export async function captureScreenshotForSession(
   sessionId?: string,
 ) {
   assertScreenshotScale(options.scale);
-  const outputPath = path ?? defaultScreenshotPath();
+  let outputPath = path ?? defaultScreenshotPath();
   const full = options.full ?? false;
   // CSS-pixel sizing is the default and the only declarative scale mode. Keep
   // the legacy raw flag as an internal compatibility escape hatch.
@@ -213,8 +213,25 @@ export async function captureScreenshotForSession(
   }
   const result = await cdp("Page.captureScreenshot", params, sessionId);
   await mkdir(dirname(outputPath), { recursive: true });
-  await state.writeFile(outputPath, Buffer.from(result.data, "base64"));
-  return outputPath;
+  const bytes = Buffer.from(result.data, "base64");
+  if (path !== undefined) {
+    await state.writeFile(outputPath, bytes);
+    return outputPath;
+  }
+  // The default name is guessable and the default directory can be shared
+  // (`/tmp`), so create it exclusively: "wx" fails instead of following a
+  // symlink or overwriting a file another user planted at the same name.
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await state.writeFile(outputPath, bytes, { flag: "wx", mode: 0o600 });
+      return outputPath;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST" || attempt >= 9) {
+        throw error;
+      }
+      outputPath = defaultScreenshotPath();
+    }
+  }
 }
 
 function assertScreenshotScale(
