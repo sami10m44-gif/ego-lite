@@ -90,6 +90,7 @@ function preferredPort() {
   if (process.env.BRAINSTORM_PORT) {
     const envPort = Number(process.env.BRAINSTORM_PORT);
     if (Number.isInteger(envPort) && envPort > 1023 && envPort < 65536) return envPort;
+    console.error('Ignoring invalid BRAINSTORM_PORT (need an integer from 1024 to 65535): ' + process.env.BRAINSTORM_PORT);
   }
   if (PORT_FILE) {
     try {
@@ -133,8 +134,11 @@ function chmodOwnerOnly(file) {
 }
 
 function initialToken() {
-  if (process.env.BRAINSTORM_TOKEN && /^[0-9a-f]{32,}$/i.test(process.env.BRAINSTORM_TOKEN)) {
-    return { value: process.env.BRAINSTORM_TOKEN, source: 'env' };
+  if (process.env.BRAINSTORM_TOKEN) {
+    if (/^[0-9a-f]{32,}$/i.test(process.env.BRAINSTORM_TOKEN)) {
+      return { value: process.env.BRAINSTORM_TOKEN, source: 'env' };
+    }
+    console.error('Ignoring BRAINSTORM_TOKEN: it must be at least 32 hex characters');
   }
   if (TOKEN_FILE) {
     try {
