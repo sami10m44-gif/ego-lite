@@ -36,20 +36,22 @@ def _entry_dirs(dataset_dir: Path) -> list[Path]:
 def _read_jsonl(path: Path, errors: list[str]) -> list[dict[str, object]]:
     rows: list[dict[str, object]] = []
     try:
-        for index, line in enumerate(
-            path.read_text(encoding="utf-8").splitlines(), start=1
-        ):
-            if not line.strip():
-                continue
-            obj = json.loads(line)
-            if not isinstance(obj, dict):
-                errors.append(f"{path}: line {index} is not a JSON object")
-                continue
-            rows.append(obj)
+        lines = path.read_text(encoding="utf-8").splitlines()
     except OSError as exc:
         errors.append(f"{path}: could not read file ({exc})")
-    except json.JSONDecodeError as exc:
-        errors.append(f"{path}: invalid JSONL ({exc})")
+        return rows
+    for index, line in enumerate(lines, start=1):
+        if not line.strip():
+            continue
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError as exc:
+            errors.append(f"{path}: line {index} invalid JSON ({exc})")
+            continue
+        if not isinstance(obj, dict):
+            errors.append(f"{path}: line {index} is not a JSON object")
+            continue
+        rows.append(obj)
     return rows
 
 

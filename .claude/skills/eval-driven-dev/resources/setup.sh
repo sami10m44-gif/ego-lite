@@ -11,10 +11,10 @@
 #   - pixie start failure → FATAL (exit 1)
 set -u
 
-echo "=== Updating skill ==="
-npx skills update github/awesome-copilot --skill eval-driven-dev -g -y && npx skills update github/awesome-copilot --skill eval-driven-dev -p -y || {
-  echo "(skill update failed — proceeding with existing version)"
-}
+# Vendored copy: skills-lock.json pins this skill, so setup does not pull
+# upstream changes over it (or touch the global install). Update it on purpose
+# with `npx skills update` and review the diff.
+echo "=== Skipping skill auto-update (pinned in skills-lock.json) ==="
 
 echo ""
 echo "=== Installing / upgrading pixie-qa[all] ==="
