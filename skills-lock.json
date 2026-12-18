@@ -21,6 +21,13 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "claude-automation-recommender": {
+      "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
+      "computedHash": "2b9bb52772489edf6b2d5ee8b50051267b2e3bd92534c7059a4be97e8cd84294",
+      "skillPath": "plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+      "source": "anthropics/claude-plugins-official",
+      "sourceType": "github"
+    },
     "claude-handoff": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "e903af941877ac195671a1eff550ba42266f5f5a4028ebeae4cd1fec82b88dd4",
