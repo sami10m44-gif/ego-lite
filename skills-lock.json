@@ -175,6 +175,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "openclaw-test-performance": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "69fb5af623693c4afd92df72ff1c7287c3b73ada289a8807b2b962c4f9446f7f",
+      "skillPath": ".agents/skills/openclaw-test-performance/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
     "perfect-docs": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "6221bc87297bacbee693f46d6bb081b5e385ede64017c66a6b40dddddf4ffddf",
