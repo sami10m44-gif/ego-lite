@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "rea-artifact-format": {
+      "commit": "dd89782d71b65b4b3410506fa6c76b977a3b1964",
+      "computedHash": "19d4a0ef4b95356002902f62255caa260df044858439f1b065a452d88376de9a",
+      "skillPath": ".agents/skills/rea-artifact-format/SKILL.md",
+      "source": "morluto/rea",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
