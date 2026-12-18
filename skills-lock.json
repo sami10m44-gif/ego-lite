@@ -42,6 +42,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "deep-research": {
+      "commit": "fc0e7f761c4944cff60f0758146fa0380fbe46f8",
+      "computedHash": "1d125681054da612e065df0eaf7ed648bab6b66968e965cb78c4e3e44927e053",
+      "skillPath": "deep-research/SKILL.md",
+      "source": "Imbad0202/academic-research-skills",
+      "sourceType": "github"
+    },
     "diagnosing-bugs": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
