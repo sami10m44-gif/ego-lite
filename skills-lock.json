@@ -196,6 +196,13 @@
       "source": "vinta/awesome-python",
       "sourceType": "github"
     },
+    "seo-optimizer": {
+      "commit": "2f4f79f84d87bb52fa492874e2584be67ad04196",
+      "computedHash": "4d98d196c8f60d6ccf7ed1e5fc3a385e1f2d0cc82d0440011b012bc9e805e795",
+      "skillPath": "plugins/seo-optimizer/skills/seo-optimizer/SKILL.md",
+      "source": "secondsky/claude-skills",
+      "sourceType": "github"
+    },
     "setup-matt-pocock-skills": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "aaebb918fccc4e490ccae386dfd35e9eb6064b803ca49143b03f8117dc657244",
