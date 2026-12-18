@@ -2660,14 +2660,24 @@ class Page {
       targetId: page.targetId,
     });
     const info = response?.result?.targetInfo || response?.targetInfo;
-    const params: Record<string, unknown> = {
+    // Without a context the grant would land on the default context, which is
+    // broader than this Page and may not be the one it runs in.
+    if (typeof info?.browserContextId !== "string") {
+      throw new Error(
+        "page.grantMicrophone could not read this Page's browser context; nothing was granted",
+      );
+    }
+    const grant = await this.#services.cdp("Browser.grantPermissions", {
       origin,
       permissions: ["audioCapture"],
-    };
-    if (typeof info?.browserContextId === "string") {
-      params.browserContextId = info.browserContextId;
+      browserContextId: info.browserContextId,
+    });
+    const error = grant?.error || grant?.result?.error;
+    if (error) {
+      throw new Error(
+        `page.grantMicrophone failed: ${error.message || JSON.stringify(error)}`,
+      );
     }
-    await this.#services.cdp("Browser.grantPermissions", params);
     return origin;
   }
 
