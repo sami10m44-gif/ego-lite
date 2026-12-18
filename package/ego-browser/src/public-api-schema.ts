@@ -385,6 +385,12 @@ export const PUBLIC_API_SCHEMA: readonly PublicApiEntry[] = [
       "Dismiss this Page's JavaScript dialog; return false when none is open.",
   },
   {
+    name: "Page.grantMicrophone",
+    signature: "await page.grantMicrophone()",
+    summary:
+      "Grant microphone access to this Page's current origin before the page asks, so no permission prompt hands control to the user; returns the origin.",
+  },
+  {
     name: "Page.evaluate",
     signature: "await page.evaluate(fnOrString, argument?)",
     summary:
