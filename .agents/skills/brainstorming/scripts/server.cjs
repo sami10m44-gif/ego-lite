@@ -87,7 +87,10 @@ const randomPort = () => 49152 + Math.floor(Math.random() * 16383);
 // Prefer an explicit port, else the port this session last bound (so a restart
 // reuses it and an already-open browser tab reconnects), else a random high port.
 function preferredPort() {
-  if (process.env.BRAINSTORM_PORT) return Number(process.env.BRAINSTORM_PORT);
+  if (process.env.BRAINSTORM_PORT) {
+    const envPort = Number(process.env.BRAINSTORM_PORT);
+    if (Number.isInteger(envPort) && envPort > 1023 && envPort < 65536) return envPort;
+  }
   if (PORT_FILE) {
     try {
       const p = Number(fs.readFileSync(PORT_FILE, 'utf-8').trim());
@@ -130,7 +133,7 @@ function chmodOwnerOnly(file) {
 }
 
 function initialToken() {
-  if (process.env.BRAINSTORM_TOKEN) {
+  if (process.env.BRAINSTORM_TOKEN && /^[0-9a-f]{32,}$/i.test(process.env.BRAINSTORM_TOKEN)) {
     return { value: process.env.BRAINSTORM_TOKEN, source: 'env' };
   }
   if (TOKEN_FILE) {
@@ -215,7 +218,9 @@ function readSuperpowersVersion() {
   for (const manifest of manifests) {
     try {
       const data = JSON.parse(fs.readFileSync(manifest, 'utf-8'));
-      if (data.version) return String(data.version);
+      // Vendored into another repo, ../../.. is not the superpowers root: skip
+      // manifests that belong to some other package.
+      if (data.version && /superpowers/i.test(String(data.name || ''))) return String(data.version);
     } catch (e) {
       // Packaged Codex plugins omit package.json; try the next manifest.
     }
