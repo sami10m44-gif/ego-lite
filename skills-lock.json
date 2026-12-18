@@ -14,6 +14,13 @@
       "source": "affaan-m/ECC",
       "sourceType": "github"
     },
+    "brainstorming": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "4629ff83020929b4b2d17fe119a97f68146dc4b183f1c25294c6ed6282dd5789",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "claude-handoff": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "e903af941877ac195671a1eff550ba42266f5f5a4028ebeae4cd1fec82b88dd4",
