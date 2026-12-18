@@ -371,6 +371,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "workers-best-practices": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+      "computedHash": "c08ae4848ec2879deb708a7102c011b4303fd4355f9f7e312df96de89cc4639f",
+      "skillPath": "skills/workers-best-practices/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    },
     "writing-beats": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "5af3ce4383f995c76a4780b3d3029af8e9c69aa1a44d57a6c8bc13a820836b8a",
