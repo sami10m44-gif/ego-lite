@@ -231,6 +231,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "subagent-driven-development": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "a0ffb1420e28c615ca447f4c8c74f27da5b8668d725d3e27a83dcadcb8d7aa72",
+      "skillPath": "skills/subagent-driven-development/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
     "systematic-debugging": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "computedHash": "14693affd1af7c3c480d49856f25f3315dd19c418d9ec554da4890f533825153",
