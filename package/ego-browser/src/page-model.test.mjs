@@ -753,6 +753,15 @@ function createFixture(rootDir) {
       }
       if (method === "Target.detachFromTarget") return {};
       if (method === "Page.screencastFrameAck") return {};
+      if (method === "Target.getTargetInfo") {
+        return {
+          targetInfo: {
+            targetId: params.targetId,
+            browserContextId: "context-1",
+          },
+        };
+      }
+      if (method === "Browser.grantPermissions") return {};
       throw new Error(`unexpected CDP method ${method}`);
     },
     async showAgentMousePosition(x, y) {
@@ -9660,5 +9669,23 @@ test("Page.goto suggests switching sources after repeated timeouts to the same h
         return true;
       },
     );
+  });
+});
+
+test("Page.grantMicrophone grants audioCapture to the current origin", async () => {
+  await withFixture(async (fixture) => {
+    const task = taskForRound(fixture, "round-a");
+    const page = await openTestPage(task, "https://example.test/call");
+    fixture.calls.length = 0;
+
+    assert.equal(await page.grantMicrophone(), "https://example.test");
+    const grant = fixture.calls.find(
+      ([kind, method]) =>
+        kind === "cdp" && method === "Browser.grantPermissions",
+    );
+    assert.ok(grant, "Browser.grantPermissions was not sent");
+    assert.equal(grant[2].origin, "https://example.test");
+    assert.deepEqual(grant[2].permissions, ["audioCapture"]);
+    assert.equal(grant[2].browserContextId, "context-1");
   });
 });

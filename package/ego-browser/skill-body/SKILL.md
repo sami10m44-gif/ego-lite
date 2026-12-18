@@ -487,6 +487,7 @@ For exact signatures and less common options, call `help()` or
 | Navigation and waiting | `goto()`, `reload()`, `waitForURL()`, `waitForEvent()`, `waitForSelector()`, `waitForLoadState()`, `waitForFunction()`, `waitForTimeout()`                  |
 | Element actions        | `click()`, `dblclick()`, `hover()`, `dragAndDrop()`, `fill()`, `selectOption()`, `focus()`, `press()`, `setInputFiles()`, `waitForFileChooser()`, `close()` |
 | Dialogs                | `acceptDialog(promptText?)`, `dismissDialog()`                                                                                                              |
+| Permissions            | `grantMicrophone()`: call after `goto()` and before the page requests the microphone; grants only that origin                                               |
 | Mouse                  | `mouse.click()`, `mouse.move()`, `mouse.down()`, `mouse.up()`, `mouse.wheel()`                                                                              |
 | Keyboard               | `keyboard.down()`, `keyboard.up()`, `keyboard.press()`, `keyboard.type()`, `keyboard.insertText()`, `keyboard.paste()`                                      |
 | Page code and protocol | `evaluate(fnOrString, argument)`, `fetch(url, options)`, `cdp(method, params, options)`, `events()`                                                         |

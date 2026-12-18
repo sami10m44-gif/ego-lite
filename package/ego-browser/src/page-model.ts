@@ -2639,6 +2639,38 @@ class Page {
     return this.#handleJavaScriptDialog(false);
   }
 
+  /**
+   * Grant microphone access to this Page's current origin, so a later
+   * getUserMedia call does not open a permission prompt that hands the space
+   * to the user. Returns the origin that was granted.
+   */
+  // Stopgap: ego lite has no per-TaskSpace permission policy yet
+  // (docs/native-permission-grant-requirement.md). Remove once the browser
+  // can grant microphone access itself.
+  async grantMicrophone(): Promise<string> {
+    const page = await this.#resolve();
+    const href = String(await this.#evaluate("location.href", false));
+    const origin = URL.canParse(href) ? new URL(href).origin : "null";
+    if (!/^https?:\/\//.test(origin)) {
+      throw new Error(
+        `page.grantMicrophone needs an http(s) page; navigate first (current URL: ${href})`,
+      );
+    }
+    const response = await this.#services.cdp("Target.getTargetInfo", {
+      targetId: page.targetId,
+    });
+    const info = response?.result?.targetInfo || response?.targetInfo;
+    const params: Record<string, unknown> = {
+      origin,
+      permissions: ["audioCapture"],
+    };
+    if (typeof info?.browserContextId === "string") {
+      params.browserContextId = info.browserContextId;
+    }
+    await this.#services.cdp("Browser.grantPermissions", params);
+    return origin;
+  }
+
   async evaluate<T = unknown>(
     expression: string | ((argument: any) => T | Promise<T>),
     argument?: unknown,
