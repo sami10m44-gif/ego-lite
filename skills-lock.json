@@ -21,6 +21,13 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "build-zoom-rest-api-app": {
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "computedHash": "f48d53977dc49e869cbba68f1cf946d7bd59268fbc0e4e10674b069f322f1d4f",
+      "skillPath": "partner-built/zoom-plugin/skills/rest-api/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
     "claude-automation-recommender": {
       "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
       "computedHash": "2b9bb52772489edf6b2d5ee8b50051267b2e3bd92534c7059a4be97e8cd84294",
@@ -75,6 +82,13 @@
       "computedHash": "ca8c051cb179efc66d625c90d5717b2c6366b36ec4b4426496adb3b104e93ed9",
       "skillPath": "skills/in-progress/ea/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "eval-driven-dev": {
+      "commit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172",
+      "computedHash": "7638f4dd7ec07ab9f6d04063c1d12aefe5bc11429fb8708acfe6385708b73564",
+      "skillPath": "skills/eval-driven-dev/SKILL.md",
+      "source": "github/awesome-copilot",
       "sourceType": "github"
     },
     "executing-plans": {
