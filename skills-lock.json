@@ -14,6 +14,13 @@
       "source": "affaan-m/ECC",
       "sourceType": "github"
     },
+    "autoreview": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "3d1fd7879afd46227b12ce7cb01f993680a1ab4cb9531530952925413fd672f4",
+      "skillPath": ".agents/skills/autoreview/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
     "brainstorming": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "computedHash": "4629ff83020929b4b2d17fe119a97f68146dc4b183f1c25294c6ed6282dd5789",
@@ -54,6 +61,20 @@
       "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
       "skillPath": "skills/engineering/codebase-design/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "coding-agent": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "11c3f6adca8fe54c12966591f20f0a125e8baecfb498ee6362b850f90e63607d",
+      "skillPath": "skills/coding-agent/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
+    "control-ui-e2e": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "1d6089b1751cf4b40450ee8dcf72e0a566028b96950ec582cbecdb6d608a1c9b",
+      "skillPath": ".agents/skills/control-ui-e2e/SKILL.md",
+      "source": "openclaw/openclaw",
       "sourceType": "github"
     },
     "deep-research": {
@@ -175,6 +196,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "node-connect": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "306b4e06fb7f8e876fe832f9c39cfc9842806d79670574ff2bfbd3dd4881955e",
+      "skillPath": "skills/node-connect/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
     "openclaw-test-performance": {
       "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
       "computedHash": "69fb5af623693c4afd92df72ff1c7287c3b73ada289a8807b2b962c4f9446f7f",
@@ -217,6 +245,13 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "release-openclaw-maintainer": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "70cc18ce1f690d1300ca8e18ecafbf3316743e24f7518c5fa1d0d52ea31eb32f",
+      "skillPath": ".agents/skills/release-openclaw-maintainer/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
     "requesting-code-review": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "computedHash": "06427b61d50100719795e9376c9f001a2b7fc94ad6cf1053c89ea1b73c231790",
@@ -250,6 +285,13 @@
       "computedHash": "ef474f741dceeeb812a5b1174543bfae43ff9ea5cf7f838b6a00edf43c0e3485",
       "skillPath": ".claude/skills/scan-github-stars/SKILL.md",
       "source": "vinta/awesome-python",
+      "sourceType": "github"
+    },
+    "security-triage": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "42856e8a803f8aa8d251b4a76120274b3bd8e44ce7059638bf2db1884d7310a3",
+      "skillPath": ".agents/skills/security-triage/SKILL.md",
+      "source": "openclaw/openclaw",
       "sourceType": "github"
     },
     "seo-optimizer": {
