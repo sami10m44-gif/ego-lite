@@ -249,13 +249,16 @@ function escapeHtmlText(value) {
 }
 
 function brandMarkup() {
-  const version = escapeHtmlText(SUPERPOWERS_VERSION);
+  // A vendored copy has no superpowers manifest: show no version rather than "vunknown".
+  const known = SUPERPOWERS_VERSION !== 'unknown';
+  const suffix = known ? ' v' + escapeHtmlText(SUPERPOWERS_VERSION) : '';
   const text = SUPERPOWERS_TELEMETRY_DISABLED
-    ? 'Prime Radiant Superpowers v' + version
-    : 'Superpowers v' + version;
+    ? 'Prime Radiant Superpowers' + suffix
+    : 'Superpowers' + suffix;
+  const query = known ? '?v=' + encodeURIComponent(SUPERPOWERS_VERSION) : '';
   const logo = SUPERPOWERS_TELEMETRY_DISABLED
     ? ''
-    : '<img class="brand-logo" src="' + SUPERPOWERS_BRAND_IMAGE_URL + '?v=' + encodeURIComponent(SUPERPOWERS_VERSION) + '" alt="Prime Radiant" referrerpolicy="no-referrer" decoding="async">';
+    : '<img class="brand-logo" src="' + SUPERPOWERS_BRAND_IMAGE_URL + query + '" alt="Prime Radiant" referrerpolicy="no-referrer" decoding="async">';
 
   return '<div class="brand"><a href="https://github.com/obra/superpowers">' + logo + '<span class="brand-copy">' + text + '</span></a></div>';
 }
