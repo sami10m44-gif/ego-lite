@@ -38,9 +38,10 @@ verified_at: 5f1d544
 - v2: `isTransientElementError` (`package/ego-browser/src/driver/page-waits.ts:21`)، ومنها
   `isRetryableElementStateError` و`isRetryableResolutionError` في `package/ego-browser/src/page-model.ts`.
 
-> ⚠️ لا تستبدل `state.sleep` بدالة فورية في اختبارات `waitForElement`: مؤقت المهلة
-> يستعملها أيضاً، فيفوز فوراً وتعيد الدالة `false`
-> (`package/ego-browser/src/driver/waits.test.mjs`).
+> ⚠️ مؤقت المهلة في `beforeDeadline` (`package/ego-browser/src/driver/waits.ts`) يستعمل
+> `setTimeout` و`clearTimeout` مباشرة، لا `state.sleep`. لا تعده إلى `state.sleep`:
+> مؤقت لا يُلغى يبقي العملية حية حتى المهلة بعد انتهاء الانتظار، واستبدال
+> `state.sleep` بدالة فورية في الاختبارات كان يجعل المهلة تفوز فوراً.
 
 القاعدة: `transient` = قد يصح بالانتظار (العنصر لم يظهر بعد، بلا box model،
 `nth` أكبر من عدد النتائج). `permanent` = الانتظار لن يغيّره (محدد غير صالح،

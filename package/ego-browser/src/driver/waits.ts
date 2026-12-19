@@ -73,6 +73,7 @@ export async function waitForElement(
       throw err; // permanent (bad selector / ambiguous) or unknown error — fail loud.
     }
     if (handle === TIMED_OUT) return false;
+    let timedOut = false;
     try {
       if (!visible) return true;
       const response = await beforeDeadline(
@@ -88,12 +89,18 @@ export async function waitForElement(
         ),
         deadline,
       );
-      if (response === TIMED_OUT) return false;
+      if (response === TIMED_OUT) {
+        timedOut = true;
+        return false;
+      }
       if (response.result?.value) return true;
     } catch {
       // visibility check failed (element raced away); treat as not-ready, keep polling.
     } finally {
-      await releaseHandle(handle.objectId, handle.sessionId);
+      // Past the deadline, release in the background so a slow release
+      // cannot carry the wait past its timeout.
+      const release = releaseHandle(handle.objectId, handle.sessionId);
+      if (!timedOut) await release;
     }
     await state.sleep(300);
   }
@@ -124,23 +131,29 @@ async function beforeDeadline<T>(
   deadline: number,
   onLate?: (value: T) => unknown,
 ): Promise<T | typeof TIMED_OUT> {
-  let settled = false;
-  const timer = state
-    .sleep(Math.max(0, deadline - state.now()))
-    .then((): typeof TIMED_OUT => TIMED_OUT);
-  const result = await Promise.race([
-    pending.finally(() => {
-      settled = true;
-    }),
-    timer,
-  ]);
-  if (result === TIMED_OUT && !settled) {
-    pending.then(
-      (value) => onLate?.(value),
-      () => {},
+  // A plain timer rather than state.sleep, so it can be cleared once the call
+  // settles; a leftover timer would hold the process open until the deadline.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timedOut = new Promise<typeof TIMED_OUT>((resolve) => {
+    timer = setTimeout(
+      () => resolve(TIMED_OUT),
+      Math.max(0, deadline - state.now()),
     );
+  });
+  try {
+    const result = await Promise.race([pending, timedOut]);
+    if (result === TIMED_OUT) {
+      // Whenever the call settles, even in the same tick the timer won,
+      // hand its result to onLate. Its errors have nowhere to go.
+      pending.then(
+        (value) => Promise.resolve(onLate?.(value)).catch(() => {}),
+        () => {},
+      );
+    }
+    return result;
+  } finally {
+    clearTimeout(timer);
   }
-  return result;
 }
 
 /**
