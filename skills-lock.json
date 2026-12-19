@@ -21,6 +21,13 @@
       "source": "openclaw/openclaw",
       "sourceType": "github"
     },
+    "backend-patterns": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "e39330205cf49940fb809109a690b87afbbca5d2e86269267abb8416d2093c15",
+      "skillPath": "skills/backend-patterns/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "brainstorming": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "computedHash": "4629ff83020929b4b2d17fe119a97f68146dc4b183f1c25294c6ed6282dd5789",
