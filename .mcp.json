@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nous-portal": {
+      "type": "http",
+      "url": "https://portal.nousresearch.com/mcp"
+    }
+  }
+}

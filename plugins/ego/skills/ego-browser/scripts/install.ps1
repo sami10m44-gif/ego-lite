@@ -143,9 +143,28 @@
       # UninstallString is <Application>\<version>\Installer\setup.exe.
       if ($uninstall) {
         try {
-          $setupPath = ([string]$uninstall).Trim().Trim('"')
-          $dirs.Add([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName(
-              [IO.Path]::GetDirectoryName($setupPath))))
+          # Keep only the executable path; the string may carry arguments.
+          $raw = ([string]$uninstall).Trim()
+          if ($raw.StartsWith('"')) {
+            $end = $raw.IndexOf('"', 1)
+            if ($end -ge 0) {
+              $setupPath = $raw.Substring(1, $end - 1)
+            } elseif ($raw -match '^"(.+?\.exe)\b') {
+              $setupPath = $Matches[1]
+            } else {
+              $setupPath = $null
+            }
+          } elseif ($raw -match '^(.+?\.exe)\b') {
+            $setupPath = $Matches[1]
+          } else {
+            $setupPath = $null
+          }
+          # Probe nothing unless an .exe path was isolated: a string that still
+          # carries arguments would derive the wrong directory.
+          if ($setupPath -and $setupPath -match '\.exe$') {
+            $dirs.Add([IO.Path]::GetDirectoryName([IO.Path]::GetDirectoryName(
+                [IO.Path]::GetDirectoryName($setupPath))))
+          }
         } catch {
         }
       }

@@ -9,7 +9,8 @@ sources:
   - code: package/ego-browser/src/driver/waits.ts
   - code: package/ego-browser/src/driver/page-waits.ts
   - code: package/ego-browser/src/ref-state.ts
-verified_at: 613a73c
+  - code: package/ego-browser/src/driver/waits.test.mjs
+verified_at: 5f1d544
 ---
 
 # حلّ الأهداف وتصنيف أخطائه
@@ -28,10 +29,19 @@ verified_at: 613a73c
 كل فشل يُرمى كـ `ElementResolutionError` (`package/ego-browser/src/element-resolver.ts:29`) بحقل `kind`.
 حلقات الانتظار تعتمد عليه وحده:
 
-- v1: `waitForElement` تعيد المحاولة كل 300ms على `transient` وترمي فوراً غير ذلك
-  (`package/ego-browser/src/driver/waits.ts:65`).
+- v1: `waitForElement` تعيد المحاولة كل 300ms على `transient`، وعلى أخطاء الإطار
+  وسياق التنفيذ التي يسببها انتقال الصفحة، وترمي فوراً غير ذلك
+  (`isRetryableWaitError` في `package/ego-browser/src/driver/waits.ts:109`).
+  وتعيد `false` عند المهلة حتى لو كان استدعاء CDP ما زال جارياً، وتحرر المقبض
+  الذي يصل متأخراً.
+
 - v2: `isTransientElementError` (`package/ego-browser/src/driver/page-waits.ts:21`)، ومنها
   `isRetryableElementStateError` و`isRetryableResolutionError` في `package/ego-browser/src/page-model.ts`.
+
+> ⚠️ مؤقت المهلة في `beforeDeadline` (`package/ego-browser/src/driver/waits.ts`) يستعمل
+> `setTimeout` و`clearTimeout` مباشرة، لا `state.sleep`. لا تعده إلى `state.sleep`:
+> مؤقت لا يُلغى يبقي العملية حية حتى المهلة بعد انتهاء الانتظار، واستبدال
+> `state.sleep` بدالة فورية في الاختبارات كان يجعل المهلة تفوز فوراً.
 
 القاعدة: `transient` = قد يصح بالانتظار (العنصر لم يظهر بعد، بلا box model،
 `nth` أكبر من عدد النتائج). `permanent` = الانتظار لن يغيّره (محدد غير صالح،

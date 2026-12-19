@@ -1,5 +1,12 @@
 {
   "skills": {
+    "api-design": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "81d497a208fd9e18972b4a4a6fadc1a1af1de691382f02fd6d387bb505160a78",
+      "skillPath": "skills/api-design/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "ask-matt": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "e653ea2535f029528ffbc15f3380a530b860c330dcae274199b4132b2adcd877",
@@ -12,6 +19,20 @@
       "computedHash": "072a63861ab1413f90a3a133ce3b842121de010cc35b0284aef8981d5928911d",
       "skillPath": "skills/autonomous-agent-harness/SKILL.md",
       "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "autoreview": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "3d1fd7879afd46227b12ce7cb01f993680a1ab4cb9531530952925413fd672f4",
+      "skillPath": ".agents/skills/autoreview/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
+    "backend-patterns": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "e39330205cf49940fb809109a690b87afbbca5d2e86269267abb8416d2093c15",
+      "skillPath": "skills/backend-patterns/SKILL.md",
+      "source": "affaan-m/ecc",
       "sourceType": "github"
     },
     "brainstorming": {
@@ -56,6 +77,34 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "coding-agent": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "11c3f6adca8fe54c12966591f20f0a125e8baecfb498ee6362b850f90e63607d",
+      "skillPath": "skills/coding-agent/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
+    "coding-standards": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "7fc24f273f3203023b0e2b3d5c9d1172f5e3301ed4623859bda3399e163c1e4d",
+      "skillPath": "skills/coding-standards/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
+    "control-ui-e2e": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "1d6089b1751cf4b40450ee8dcf72e0a566028b96950ec582cbecdb6d608a1c9b",
+      "skillPath": ".agents/skills/control-ui-e2e/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
+    "database-migrations": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "95d4c7d8ed09eb1b2fd73a72703123f56f6b837f0f759f3b67be94aec883c444",
+      "skillPath": "skills/database-migrations/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "deep-research": {
       "commit": "fc0e7f761c4944cff60f0758146fa0380fbe46f8",
       "computedHash": "1d125681054da612e065df0eaf7ed648bab6b66968e965cb78c4e3e44927e053",
@@ -68,6 +117,13 @@
       "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",
       "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "dispatching-parallel-agents": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "d799e464fdfb0edc80b3b7ad7cce03e64ee07fc5db231c988688a81438503659",
+      "skillPath": "skills/dispatching-parallel-agents/SKILL.md",
+      "source": "obra/superpowers",
       "sourceType": "github"
     },
     "domain-modeling": {
@@ -84,6 +140,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "ecc-security-review": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "5a283b1b0370ec45a9d4e68be4cbc5a94a60130cdb036e66527350a4e4189fca",
+      "skillPath": "skills/security-review/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "eval-driven-dev": {
       "commit": "b90a917abab5938d6769ccc57ac4d4ef5dfc1172",
       "computedHash": "7638f4dd7ec07ab9f6d04063c1d12aefe5bc11429fb8708acfe6385708b73564",
@@ -96,6 +159,13 @@
       "computedHash": "a8d6b5dbf885539b1892eebb2a7d80cc69b923cbc8c8f7c3c4ccaab59a179df9",
       "skillPath": "skills/executing-plans/SKILL.md",
       "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "frontend-patterns": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "3c9ff06bd5ac5684fcaa83376dd544a116685c67e8bf6694d4fb1772488c161c",
+      "skillPath": "skills/frontend-patterns/SKILL.md",
+      "source": "affaan-m/ecc",
       "sourceType": "github"
     },
     "git-guardrails-claude-code": {
@@ -168,11 +238,32 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "node-connect": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "306b4e06fb7f8e876fe832f9c39cfc9842806d79670574ff2bfbd3dd4881955e",
+      "skillPath": "skills/node-connect/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
+    "openclaw-test-performance": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "69fb5af623693c4afd92df72ff1c7287c3b73ada289a8807b2b962c4f9446f7f",
+      "skillPath": ".agents/skills/openclaw-test-performance/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
     "perfect-docs": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "6221bc87297bacbee693f46d6bb081b5e385ede64017c66a6b40dddddf4ffddf",
       "skillPath": "skills/in-progress/perfect-docs/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "plankton-code-quality": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "8f0dc2d85acf0148648c31aed9f32586523ed532b0e8c2623ae09716a58ac8e7",
+      "skillPath": "skills/plankton-code-quality/SKILL.md",
+      "source": "affaan-m/ecc",
       "sourceType": "github"
     },
     "pr": {
@@ -203,6 +294,13 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "release-openclaw-maintainer": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "70cc18ce1f690d1300ca8e18ecafbf3316743e24f7518c5fa1d0d52ea31eb32f",
+      "skillPath": ".agents/skills/release-openclaw-maintainer/SKILL.md",
+      "source": "openclaw/openclaw",
+      "sourceType": "github"
+    },
     "requesting-code-review": {
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "computedHash": "06427b61d50100719795e9376c9f001a2b7fc94ad6cf1053c89ea1b73c231790",
@@ -231,11 +329,11 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "scan-github-stars": {
-      "commit": "f2af461e0d43c89e5999f8c9c4fc3671fe8b0f90",
-      "computedHash": "ef474f741dceeeb812a5b1174543bfae43ff9ea5cf7f838b6a00edf43c0e3485",
-      "skillPath": ".claude/skills/scan-github-stars/SKILL.md",
-      "source": "vinta/awesome-python",
+    "security-triage": {
+      "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
+      "computedHash": "42856e8a803f8aa8d251b4a76120274b3bd8e44ce7059638bf2db1884d7310a3",
+      "skillPath": ".agents/skills/security-triage/SKILL.md",
+      "source": "openclaw/openclaw",
       "sourceType": "github"
     },
     "seo-optimizer": {
@@ -285,6 +383,13 @@
       "computedHash": "bffd3030bb0bf970d839dbff3e643492a45932d2a33e61edc8f193f4f69159a1",
       "skillPath": "skills/engineering/tdd/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "tdd-workflow": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "b5cde94f6a19940d9c49da2f2118c625706a9f39fe822c992455a40e2453d1ea",
+      "skillPath": "skills/tdd-workflow/SKILL.md",
+      "source": "affaan-m/ecc",
       "sourceType": "github"
     },
     "teach": {
@@ -343,6 +448,13 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "verification-loop": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "6baf8f10ac153c686b0afbd2c9029934d077b2bd27d9d07063c99662cf7f7e88",
+      "skillPath": "skills/verification-loop/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "wait-what": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "70c9bf9f5a84b6849760f9492f569d5aa12307a0310323fde5f583144730c26c",
@@ -362,6 +474,20 @@
       "computedHash": "54d1fd71fbe6492a4c9ad929804cbccb4ba26564229b47d5b29e321513aced41",
       "skillPath": "skills/engineering/wizard/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "workers-best-practices": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+      "computedHash": "c08ae4848ec2879deb708a7102c011b4303fd4355f9f7e312df96de89cc4639f",
+      "skillPath": "skills/workers-best-practices/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    },
+    "wrangler": {
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+      "computedHash": "ad075f3a170f59c24e43a5334d9d29810b73782e213434fc6b1f7924954a8b60",
+      "skillPath": "skills/wrangler/SKILL.md",
+      "source": "cloudflare/skills",
       "sourceType": "github"
     },
     "writing-beats": {
