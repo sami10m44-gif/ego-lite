@@ -161,11 +161,7 @@ type TaskSpaceDescriptor = {
 function isRetryableElementStateError(
   error: unknown,
 ): error is ElementResolutionError {
-  return (
-    error instanceof ElementResolutionError &&
-    error.kind === "transient" &&
-    !error.message.startsWith("Unknown ref:")
-  );
+  return error instanceof ElementResolutionError && error.kind === "transient";
 }
 
 /**
@@ -179,7 +175,7 @@ function isRetryableResolutionError(
   pageSessionId: string,
 ): error is Error {
   if (isTransientElementError(error)) {
-    return !error.message.startsWith("Unknown ref:");
+    return true;
   }
   if (isExecutionContextLostError(error)) {
     return true;

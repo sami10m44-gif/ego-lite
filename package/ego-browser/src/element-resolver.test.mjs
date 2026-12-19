@@ -1811,3 +1811,21 @@ test("resolveElementBackendNode resolves role, DOM, and raw selectors without ac
       /matched 2 elements/.test(error.message),
   );
 });
+
+for (const resolve of [resolveElementCenter, resolveElementObjectId]) {
+  test(`${resolve.name}: an unknown ref is permanent, because polling cannot add it to the ref map`, async () => {
+    const refMap = new RefMap();
+    refMap.add("5", 100, "button", "ok");
+    const cdp = new FakeCDP(async () => ({}));
+    await assert.rejects(
+      () => resolve(cdp, undefined, refMap, "@99"),
+      (error) => {
+        assert.ok(error instanceof ElementResolutionError);
+        assert.equal(error.kind, "permanent");
+        assert.match(error.message, /Unknown ref: 99/);
+        return true;
+      },
+    );
+    assert.equal(cdp.calls.length, 0);
+  });
+}
