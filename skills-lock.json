@@ -70,6 +70,13 @@
       "source": "openclaw/openclaw",
       "sourceType": "github"
     },
+    "coding-standards": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "7fc24f273f3203023b0e2b3d5c9d1172f5e3301ed4623859bda3399e163c1e4d",
+      "skillPath": "skills/coding-standards/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "control-ui-e2e": {
       "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
       "computedHash": "1d6089b1751cf4b40450ee8dcf72e0a566028b96950ec582cbecdb6d608a1c9b",
@@ -110,6 +117,13 @@
       "computedHash": "ca8c051cb179efc66d625c90d5717b2c6366b36ec4b4426496adb3b104e93ed9",
       "skillPath": "skills/in-progress/ea/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "ecc-security-review": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "5a283b1b0370ec45a9d4e68be4cbc5a94a60130cdb036e66527350a4e4189fca",
+      "skillPath": "skills/security-review/SKILL.md",
+      "source": "affaan-m/ecc",
       "sourceType": "github"
     },
     "eval-driven-dev": {
@@ -488,13 +502,6 @@
       "computedHash": "7e06f4ca8a96c83b5b9a540c0279e998ba449e74586c77d44f9b8183c1bd8ef8",
       "skillPath": "skills/in-progress/writing-shape/SKILL.md",
       "source": "mattpocock/skills",
-      "sourceType": "github"
-    },
-    "ecc-security-review": {
-      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
-      "computedHash": "5a283b1b0370ec45a9d4e68be4cbc5a94a60130cdb036e66527350a4e4189fca",
-      "skillPath": "skills/security-review/SKILL.md",
-      "source": "affaan-m/ecc",
       "sourceType": "github"
     }
   },
