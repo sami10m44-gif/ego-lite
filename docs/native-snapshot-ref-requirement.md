@@ -1,3 +1,14 @@
+---
+title: "Native snapshot requirements"
+type: decision
+created: 2026-08-25
+updated: 2026-11-26
+sources:
+  - code: package/ego-browser/src/page-ref-registry.ts
+  - code: package/ego-browser/src/driver/observe.ts
+verified_at: ca6d388
+---
+
 # Native snapshot requirements
 
 ## Compact snapshot text

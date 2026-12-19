@@ -10,7 +10,7 @@ sources:
   - code: package/ego-browser/src/driver/page-waits.ts
   - code: package/ego-browser/src/ref-state.ts
   - code: package/ego-browser/src/driver/waits.test.mjs
-verified_at: 5f1d544
+verified_at: 614bf69
 ---
 
 # حلّ الأهداف وتصنيف أخطائه
@@ -31,7 +31,7 @@ verified_at: 5f1d544
 
 - v1: `waitForElement` تعيد المحاولة كل 300ms على `transient`، وعلى أخطاء الإطار
   وسياق التنفيذ التي يسببها انتقال الصفحة، وترمي فوراً غير ذلك
-  (`isRetryableWaitError` في `package/ego-browser/src/driver/waits.ts:109`).
+  (`isRetryableWaitError` في `package/ego-browser/src/driver/waits.ts:116`).
   وتعيد `false` عند المهلة حتى لو كان استدعاء CDP ما زال جارياً، وتحرر المقبض
   الذي يصل متأخراً.
 

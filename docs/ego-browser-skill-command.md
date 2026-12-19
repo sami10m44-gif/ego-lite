@@ -1,3 +1,16 @@
+---
+title: "`ego-browser skill` browser integration"
+type: reference
+created: 2026-10-08
+updated: 2026-12-04
+sources:
+  - code: package/ego-browser/skill-body/SKILL.md
+  - code: package/ego-browser/scripts/render-guide.mjs
+  - code: skills/ego-browser/SKILL.md
+  - code: skills/ego-browser/references/install.md
+verified_at: bc35dd1
+---
+
 # `ego-browser skill` browser integration
 
 The ego-browser Skill has two layers:
