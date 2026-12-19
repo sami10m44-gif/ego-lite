@@ -100,7 +100,8 @@ export async function waitForElement(
       // Past the deadline, release in the background so a slow release
       // cannot carry the wait past its timeout.
       const release = releaseHandle(handle.objectId, handle.sessionId);
-      if (!timedOut) await release;
+      if (timedOut) release.catch(() => {});
+      else await release;
     }
     await state.sleep(300);
   }
@@ -146,7 +147,10 @@ async function beforeDeadline<T>(
       // Whenever the call settles, even in the same tick the timer won,
       // hand its result to onLate. Its errors have nowhere to go.
       pending.then(
-        (value) => Promise.resolve(onLate?.(value)).catch(() => {}),
+        (value) =>
+          Promise.resolve()
+            .then(() => onLate?.(value))
+            .catch(() => {}),
         () => {},
       );
     }
