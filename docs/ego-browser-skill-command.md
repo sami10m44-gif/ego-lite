@@ -8,7 +8,7 @@ sources:
   - code: package/ego-browser/scripts/render-guide.mjs
   - code: skills/ego-browser/SKILL.md
   - code: skills/ego-browser/references/install.md
-verified_at: bc35dd1
+verified_at: a3c6641
 ---
 
 # `ego-browser skill` browser integration

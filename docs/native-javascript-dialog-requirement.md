@@ -5,7 +5,7 @@ created: 2026-08-25
 updated: 2026-11-30
 sources:
   - code: package/ego-browser/src/browser-runtime.ts
-verified_at: dd6e546
+verified_at: a3c6641
 ---
 
 # Native JavaScript dialog requirement
