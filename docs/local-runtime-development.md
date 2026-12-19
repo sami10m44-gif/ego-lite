@@ -6,7 +6,7 @@ updated: 2026-11-30
 sources:
   - code: package/ego-browser/src/index.ts
   - code: package/ego-browser/skill-body/SKILL.md
-verified_at: a3c6641
+verified_at: 0b4594b
 ---
 
 # Use a Local Runtime with ego lite

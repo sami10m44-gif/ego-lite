@@ -6,7 +6,7 @@ updated: 2026-11-30
 sources:
   - code: package/ego-browser/src/index.ts
   - code: package/ego-browser/src/browser-runtime.ts
-verified_at: a3c6641
+verified_at: 0b4594b
 ---
 
 # Embedded SDK host requirements

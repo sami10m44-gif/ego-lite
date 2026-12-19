@@ -2,13 +2,13 @@
 title: "`ego-browser skill` browser integration"
 type: reference
 created: 2026-10-08
-updated: 2026-12-04
+updated: 2026-12-19
 sources:
   - code: package/ego-browser/skill-body/SKILL.md
   - code: package/ego-browser/scripts/render-guide.mjs
   - code: skills/ego-browser/SKILL.md
   - code: skills/ego-browser/references/install.md
-verified_at: a3c6641
+verified_at: 0b4594b
 ---
 
 # `ego-browser skill` browser integration
@@ -24,7 +24,10 @@ The ego-browser Skill has two layers:
   guide that matches the installed browser. The build renders one guide per
   operating system from this single source: passages between
   `<!-- platform: windows -->` and `<!-- /platform -->` markers (or
-  `platform: macos`) only reach that platform's guide.
+  `platform: macos`) only reach that platform's guide. A marker may name several
+  platforms, such as `<!-- platform: macos, windows -->`; each named guide keeps
+  the passage and the others drop it. The all-platform `SKILL.md` keeps every
+  passage (`package/ego-browser/scripts/render-guide.mjs:9`).
 
 This document lists what the ego lite app and its native `ego-browser` launcher
 must implement. Everything else lives in this repository.
