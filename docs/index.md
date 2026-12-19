@@ -24,6 +24,7 @@ repository. The rules are in [`CLAUDE.md`](CLAUDE.md).
 ## subsystems
 
 - [[browser-permissions]] -- نوافذ الأذونات وانتقال التحكم، و`page.grantMicrophone()`
+- [[element-resolver]] -- حلّ المراجع والمحددات، وتصنيف أخطائه `transient`/`permanent`
 
 ## decisions
 
