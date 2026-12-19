@@ -147,6 +147,13 @@
       "source": "obra/superpowers",
       "sourceType": "github"
     },
+    "frontend-patterns": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "3c9ff06bd5ac5684fcaa83376dd544a116685c67e8bf6694d4fb1772488c161c",
+      "skillPath": "skills/frontend-patterns/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "git-guardrails-claude-code": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "7aa92e9d469c6cd0b24ed8accb2e4be681c44c1524d71604c06b4055b7b56482",
