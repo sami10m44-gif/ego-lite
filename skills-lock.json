@@ -294,13 +294,6 @@
       "source": "vinta/awesome-python",
       "sourceType": "github"
     },
-    "security-review": {
-      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
-      "computedHash": "5a283b1b0370ec45a9d4e68be4cbc5a94a60130cdb036e66527350a4e4189fca",
-      "skillPath": "skills/security-review/SKILL.md",
-      "source": "affaan-m/ecc",
-      "sourceType": "github"
-    },
     "security-triage": {
       "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
       "computedHash": "42856e8a803f8aa8d251b4a76120274b3bd8e44ce7059638bf2db1884d7310a3",
@@ -495,6 +488,13 @@
       "computedHash": "7e06f4ca8a96c83b5b9a540c0279e998ba449e74586c77d44f9b8183c1bd8ef8",
       "skillPath": "skills/in-progress/writing-shape/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "ecc-security-review": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "5a283b1b0370ec45a9d4e68be4cbc5a94a60130cdb036e66527350a4e4189fca",
+      "skillPath": "skills/security-review/SKILL.md",
+      "source": "affaan-m/ecc",
       "sourceType": "github"
     }
   },
