@@ -15,3 +15,4 @@ Append-only. Newest entries at the bottom.
      If you split an existing document, which file became which page;
      if you wrote from the code, what range you covered. -->
 - 2026-12-18: بدأ الويكي في وضع grow؛ أُضيفت [[browser-permissions]].
+- 2026-12-19: أُضيفت [[element-resolver]] بعد تصحيح تصنيف `Unknown ref` في 613a73c.

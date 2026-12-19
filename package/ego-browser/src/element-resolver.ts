@@ -57,7 +57,7 @@ export async function resolveElementCenter(
   if (refId) {
     const entry = refMap.get(refId);
     if (!entry) {
-      throw new ElementResolutionError(`Unknown ref: ${refId}`, "transient");
+      throw new ElementResolutionError(`Unknown ref: ${refId}`, "permanent");
     }
     assertRefProvenance(refMap, entry, refId);
     const effectiveSessionId = resolveFrameSession(
@@ -153,7 +153,7 @@ export async function resolveElementObjectId(
   if (refId) {
     const entry = refMap.get(refId);
     if (!entry) {
-      throw new ElementResolutionError(`Unknown ref: ${refId}`, "transient");
+      throw new ElementResolutionError(`Unknown ref: ${refId}`, "permanent");
     }
     assertRefProvenance(refMap, entry, refId);
     if (entry.frameProvenance === "unknown") {
