@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { get } from "node:http";
 
 import {
   closeFixtureServer,
@@ -23,9 +24,7 @@ test("the real-browser fixture uses a non-recursive cross-site iframe", async ()
       "the iframe must be cross-site so Chromium exposes an OOPIF target",
     );
 
-    const frameHtml = await fetch(iframeSrc).then((response) =>
-      response.text(),
-    );
+    const frameHtml = await fetchViaLoopback(iframeSrc);
     assert.match(frameHtml, /id="iframe-marker"/);
     assert.match(frameHtml, /id="iframe-action"/);
     assert.match(frameHtml, /id="iframe-field"/);
@@ -38,3 +37,31 @@ test("the real-browser fixture uses a non-recursive cross-site iframe", async ()
     await closeFixtureServer(fixture.server);
   }
 });
+
+// `*.localhost` names resolve to loopback inside Chromium, but not through
+// every system resolver (some Linux containers and CI images return
+// ENOTFOUND). Connect to 127.0.0.1 and keep the original Host header, which
+// is what the browser sends.
+function fetchViaLoopback(url) {
+  const target = new URL(url);
+  return new Promise((resolve, reject) => {
+    const request = get(
+      {
+        host: "127.0.0.1",
+        port: target.port,
+        path: `${target.pathname}${target.search}`,
+        headers: { host: target.host },
+      },
+      (response) => {
+        let body = "";
+        response.setEncoding("utf8");
+        response.on("data", (chunk) => {
+          body += chunk;
+        });
+        response.on("end", () => resolve(body));
+        response.on("error", reject);
+      },
+    );
+    request.on("error", reject);
+  });
+}

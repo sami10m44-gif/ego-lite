@@ -1,3 +1,14 @@
+---
+title: "Use a Local Runtime with ego lite"
+type: operation
+created: 2026-08-25
+updated: 2026-11-30
+sources:
+  - code: package/ego-browser/src/index.ts
+  - code: package/ego-browser/skill-body/SKILL.md
+verified_at: a3c6641
+---
+
 # Use a Local Runtime with ego lite
 
 ego lite installs the `ego-browser` CLI and provides the native browser bridge.

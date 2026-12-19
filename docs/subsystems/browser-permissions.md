@@ -2,13 +2,13 @@
 title: أذونات المتصفح والمايك
 type: subsystem
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 sources:
   - code: package/ego-browser/src/page-model.ts
   - code: package/ego-browser/src/ego-errors.ts
   - code: package/ego-browser/src/public-api-schema.ts
   - code: docs/native-permission-grant-requirement.md
-verified_at: 2f1c8fa
+verified_at: a3c6641
 ---
 
 # أذونات المتصفح والمايك
@@ -22,7 +22,7 @@ verified_at: 2f1c8fa
 
 ## منح المايك مسبقاً: `page.grantMicrophone()`
 
-حل مؤقت في `package/ego-browser/src/page-model.ts:2650`. يقرأ عنوان الصفحة الحالية
+حل مؤقت في `package/ego-browser/src/page-model.ts:2646`. يقرأ عنوان الصفحة الحالية
 ويستخرج منه الـ origin، ثم يقرأ سياق المتصفح (`browserContextId`) عبر
 `Target.getTargetInfo`، ثم يرسل `Browser.grantPermissions` مع `audioCapture` لهذا
 الـ origin في هذا السياق فقط. مسجّل في القائمة العامة في
@@ -30,7 +30,7 @@ verified_at: 2f1c8fa
 
 الحل الدائم مطلوب من فريق المتصفح: سياسة أذونات لكل مساحة مهمة، موصوفة في
 `docs/native-permission-grant-requirement.md`. عندما يضيفها المتصفح تُحذف هذه
-الدالة (عليها تعليق Stopgap في `package/ego-browser/src/page-model.ts:2647`).
+الدالة (عليها تعليق Stopgap في `package/ego-browser/src/page-model.ts:2643`).
 
 > ⚠️ يجب مناداة `grantMicrophone()` **بعد** `goto()` و**قبل** أن تطلب الصفحة المايك.
 > الإذن يخص الـ origin الحالي فقط؛ الانتقال إلى موقع آخر يحتاج مناداة جديدة.

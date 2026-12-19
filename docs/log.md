@@ -16,3 +16,9 @@ Append-only. Newest entries at the bottom.
      if you wrote from the code, what range you covered. -->
 - 2026-12-18: بدأ الويكي في وضع grow؛ أُضيفت [[browser-permissions]].
 - 2026-12-19: أُضيفت [[element-resolver]] بعد تصحيح تصنيف `Unknown ref` في 613a73c.
+
+## 2026-12-19 docs-sync
+- browser-permissions: fixed shifted page-model.ts citations, verified at 614bf69.
+- element-resolver: fixed shifted waits.ts citation, verified at 614bf69.
+- Added frontmatter to seven older pages (ego-browser-skill-command, local-runtime-development, native-bindings-api and the four native-*-requirement pages). native-permission-grant-requirement verified at 614bf69; the other six still need a review against their sources.
+- 2026-12-19: reviewed ego-browser-skill-command, local-runtime-development, native-bindings-api and the dialog, snapshot and SDK-lifecycle requirement pages against the code commits since their last edit; prose still holds, verified at a3c6641.
