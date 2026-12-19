@@ -217,6 +217,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "plankton-code-quality": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "8f0dc2d85acf0148648c31aed9f32586523ed532b0e8c2623ae09716a58ac8e7",
+      "skillPath": "skills/plankton-code-quality/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "pr": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "a66195583d0f9323004cdd4da169f93449071f29023671f3e31a916e740f6861",
