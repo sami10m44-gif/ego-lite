@@ -22,3 +22,4 @@ Append-only. Newest entries at the bottom.
 - element-resolver: fixed shifted waits.ts citation, verified at 614bf69.
 - Added frontmatter to seven older pages (ego-browser-skill-command, local-runtime-development, native-bindings-api and the four native-*-requirement pages). native-permission-grant-requirement verified at 614bf69; the other six still need a review against their sources.
 - 2026-12-19: reviewed ego-browser-skill-command, local-runtime-development, native-bindings-api and the dialog, snapshot and SDK-lifecycle requirement pages against the code commits since their last edit; prose still holds, verified at a3c6641.
+- 2026-12-19: ego-browser-skill-command now notes that a platform marker may name several platforms.

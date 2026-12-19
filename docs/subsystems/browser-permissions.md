@@ -8,7 +8,7 @@ sources:
   - code: package/ego-browser/src/ego-errors.ts
   - code: package/ego-browser/src/public-api-schema.ts
   - code: docs/native-permission-grant-requirement.md
-verified_at: a3c6641
+verified_at: 0b4594b
 ---
 
 # أذونات المتصفح والمايك

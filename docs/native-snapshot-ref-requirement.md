@@ -6,7 +6,7 @@ updated: 2026-11-26
 sources:
   - code: package/ego-browser/src/page-ref-registry.ts
   - code: package/ego-browser/src/driver/observe.ts
-verified_at: a3c6641
+verified_at: 0b4594b
 ---
 
 # Native snapshot requirements

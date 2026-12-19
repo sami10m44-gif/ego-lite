@@ -7,7 +7,7 @@ sources:
   - code: package/ego-browser/src/ego-errors.ts
   - code: package/ego-browser/src/page-model.ts
   - code: package/ego-browser/src/public-api-schema.ts
-verified_at: 614bf69
+verified_at: 0b4594b
 ---
 
 # Native permission grant requirement
