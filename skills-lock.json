@@ -98,6 +98,13 @@
       "source": "openclaw/openclaw",
       "sourceType": "github"
     },
+    "database-migrations": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "95d4c7d8ed09eb1b2fd73a72703123f56f6b837f0f759f3b67be94aec883c444",
+      "skillPath": "skills/database-migrations/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "deep-research": {
       "commit": "fc0e7f761c4944cff60f0758146fa0380fbe46f8",
       "computedHash": "1d125681054da612e065df0eaf7ed648bab6b66968e965cb78c4e3e44927e053",
