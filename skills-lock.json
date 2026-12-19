@@ -329,13 +329,6 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
-    "scan-github-stars": {
-      "commit": "f2af461e0d43c89e5999f8c9c4fc3671fe8b0f90",
-      "computedHash": "ef474f741dceeeb812a5b1174543bfae43ff9ea5cf7f838b6a00edf43c0e3485",
-      "skillPath": ".claude/skills/scan-github-stars/SKILL.md",
-      "source": "vinta/awesome-python",
-      "sourceType": "github"
-    },
     "security-triage": {
       "commit": "0fc51bf5e8ca1d3dc4d08811ba0c1fa903fec036",
       "computedHash": "42856e8a803f8aa8d251b4a76120274b3bd8e44ce7059638bf2db1884d7310a3",
