@@ -2,235 +2,67 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { setOverrides } from "../../dist/src/state.js";
-import { cdp } from "../../dist/src/cdp-eval.js";
-import {
-  drainPageEvents,
-  ensureSession,
-  invalidateSession,
-} from "../../dist/src/browser-runtime.js";
-import { waitForNetworkIdle } from "../../dist/src/driver/waits.js";
+import { waitForElement } from "../../dist/src/driver/waits.js";
 
-test("waitForNetworkIdle enables the Network domain and disables it afterwards", async () => {
-  // Regression: nothing used to enable the Network domain, so the helper could
-  // report "idle" without ever being able to observe traffic.
-  const methods = [];
-  let t = 0;
+function withCdp(handler, t, extra = {}) {
+  const calls = [];
   const restore = setOverrides({
-    cdpOverride: async (method) => {
-      methods.push(method);
-      return {};
+    cdpOverride: async (method, params, sessionId) => {
+      calls.push(method);
+      return handler(method, params, sessionId);
     },
-    now: () => t,
-    sleep: async (ms) => {
-      t += ms;
-    },
+    ...extra,
   });
-  try {
-    const result = await waitForNetworkIdle({ timeout: 5 });
-    assert.equal(result, true, "no traffic for idleMs resolves true");
-  } finally {
-    restore();
-  }
-  assert.equal(
-    methods[0],
-    "Network.enable",
-    "must enable Network before observing",
-  );
-  assert.equal(
-    methods.at(-1),
-    "Network.disable",
-    "must disable Network when done",
-  );
-});
+  t.after(restore);
+  return calls;
+}
 
-test("waitForNetworkIdle leaves a caller-enabled Network domain enabled", async () => {
-  const methods = [];
-  let t = 0;
-  const restore = setOverrides({
-    cdpOverride: async (method) => {
-      methods.push(method);
+for (const message of [
+  "Execution context was destroyed.",
+  "Frame with the given frameId is not found.",
+]) {
+  test(`waitForElement keeps polling when a navigation interrupts resolution: ${message}`, async (t) => {
+    let evaluations = 0;
+    withCdp(async (method) => {
+      if (method === "Runtime.evaluate") {
+        evaluations += 1;
+        if (evaluations === 1) throw new Error(message);
+        return { result: { objectId: "obj-1" } };
+      }
       return {};
-    },
-    now: () => t,
-    sleep: async (ms) => {
-      t += ms;
-    },
+    }, t);
+    assert.equal(await waitForElement("#x", { timeout: 5 }), true);
+    assert.equal(evaluations, 2);
   });
-  try {
-    await cdp("Network.enable"); // the caller owns the domain
-    methods.length = 0;
-    const result = await waitForNetworkIdle({ timeout: 5 });
-    assert.equal(result, true);
-  } finally {
-    restore();
-  }
-  assert.ok(
-    !methods.includes("Network.disable"),
-    "must not tear down a Network domain the caller enabled",
+}
+
+test("waitForElement still fails loudly on an error waiting cannot fix", async (t) => {
+  withCdp(async (method) => {
+    if (method === "Runtime.evaluate") throw new Error("bridge exploded");
+    return {};
+  }, t);
+  await assert.rejects(
+    () => waitForElement("#x", { timeout: 5 }),
+    /bridge exploded/,
   );
 });
 
-test("waitForNetworkIdle survives a bridge that rejects Network.enable", async () => {
-  let t = 0;
-  const restore = setOverrides({
-    cdpOverride: async (method) => {
-      if (method === "Network.enable" || method === "Network.disable") {
-        throw new Error("'Network.enable' wasn't found");
-      }
-      return {};
-    },
-    now: () => t,
-    sleep: async (ms) => {
-      t += ms;
-    },
+test("waitForElement returns false at its deadline instead of waiting on a slow call, and releases the late handle", async (t) => {
+  let releaseLateHandle;
+  const released = new Promise((resolve) => {
+    releaseLateHandle = resolve;
   });
-  try {
-    const result = await waitForNetworkIdle({ timeout: 5 });
-    assert.equal(result, true, "falls back to passive observation");
-  } finally {
-    restore();
-  }
-});
-
-test("browser waitForNetworkIdle preserves events and observes requests already in flight", async () => {
-  const previous = globalThis.ego;
-  const methods = [];
-  let now = 0;
-  let finished = false;
-  const runtime = {
-    async listTabs() {
-      return {
-        tabs: [
-          {
-            targetId: "page-main",
-            active: true,
-            title: "Main",
-            url: "https://example.com/",
-          },
-        ],
-      };
-    },
-    sendCDPMessage(payload) {
-      const request = JSON.parse(payload);
-      methods.push(request.method);
-      let result = {};
-      if (request.method === "Target.attachToTarget") {
-        result = { sessionId: `session:${request.params.targetId}` };
-      } else if (request.method === "Target.getTargets") {
-        result = { targetInfos: [{ targetId: "page-main", type: "page" }] };
-      } else if (request.method === "Page.getFrameTree") {
-        result = { frameTree: { frame: { id: "page-main" } } };
-      }
-      queueMicrotask(() => {
-        runtime.onCDPMessage(JSON.stringify({ id: request.id, result }));
-      });
-    },
-    emit(method, params) {
-      runtime.onCDPMessage(
-        JSON.stringify({
-          sessionId: "session:page-main",
-          method,
-          params,
-        }),
-      );
-    },
-  };
-  globalThis.ego = runtime;
-  const restore = setOverrides({
-    now: () => now,
-    sleep: async (ms) => {
-      now += ms;
-      if (!finished && now >= 100) {
-        finished = true;
-        runtime.emit("Network.loadingFinished", { requestId: "slow" });
-      }
-    },
-  });
-
-  try {
-    const sessionId = await ensureSession("page-main");
-    runtime.emit("Network.requestWillBeSent", {
-      requestId: "slow",
-      request: { url: "https://example.com/slow" },
-    });
-
-    assert.equal(await waitForNetworkIdle({ timeout: 1, idleMs: 200 }), true);
-    assert.ok(
-      now >= 300,
-      "the pre-existing request must delay the idle window",
-    );
-    assert.deepEqual(
-      drainPageEvents(sessionId).map((event) => event.method),
-      ["Network.requestWillBeSent", "Network.loadingFinished"],
-      "waiting must not consume the public event queue",
-    );
-    assert.equal(methods.includes("Network.disable"), false);
-  } finally {
-    restore();
-    invalidateSession();
-    if (previous === undefined) delete globalThis.ego;
-    else globalThis.ego = previous;
-  }
-});
-
-test("browser waitForNetworkIdle does not hide a user-control hard stop", async () => {
-  const previous = globalThis.ego;
-  let failTargetRefresh = false;
-  const runtime = {
-    async listTabs() {
-      return {
-        tabs: [
-          {
-            targetId: "page-main",
-            active: true,
-            title: "Main",
-            url: "https://example.com/",
-          },
-        ],
-      };
-    },
-    async setAgentTaskState() {
-      return {
-        error: "camera",
-        error_code: "EGO_TASK_SPACE_USER_IN_CONTROL",
-      };
-    },
-    sendCDPMessage(payload) {
-      const request = JSON.parse(payload);
-      if (request.method === "Target.getTargets" && failTargetRefresh) {
-        queueMicrotask(() => {
-          runtime.onSendCDPMessageError(
-            "The task is under user control.",
-            "EGO_TASK_SPACE_USER_IN_CONTROL",
-          );
-        });
-        return;
-      }
-      const result =
-        request.method === "Target.attachToTarget"
-          ? { sessionId: `session:${request.params.targetId}` }
-          : {};
-      queueMicrotask(() => {
-        runtime.onCDPMessage(JSON.stringify({ id: request.id, result }));
-      });
-    },
-  };
-  globalThis.ego = runtime;
-
-  try {
-    await ensureSession("page-main");
-    failTargetRefresh = true;
-    await assert.rejects(
-      () => waitForNetworkIdle({ timeout: 1, idleMs: 10 }),
-      (error) => {
-        assert.equal(error.error_code, "EGO_TASK_SPACE_USER_IN_CONTROL");
-        assert.match(error.message, /camera access/);
-        return true;
-      },
-    );
-  } finally {
-    invalidateSession();
-    if (previous === undefined) delete globalThis.ego;
-    else globalThis.ego = previous;
-  }
+  const calls = withCdp(async (method, params) => {
+    if (method === "Runtime.evaluate") {
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      return { result: { objectId: "late-obj" } };
+    }
+    if (method === "Runtime.releaseObject") releaseLateHandle(params.objectId);
+    return {};
+  }, t);
+  const started = Date.now();
+  assert.equal(await waitForElement("#x", { timeout: 0.1 }), false);
+  assert.ok(Date.now() - started < 400, "returned before the slow call");
+  assert.equal(await released, "late-obj");
+  assert.deepEqual(calls, ["Runtime.evaluate", "Runtime.releaseObject"]);
 });

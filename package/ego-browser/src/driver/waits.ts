@@ -9,6 +9,8 @@ import {
   ensureSession,
   isCdpRequestTimeoutError,
   isBrowserRuntime,
+  isExecutionContextLostError,
+  isFrameLifecycleError,
   isSessionLostError,
   networkActivity,
   pageNetworkSessions,
@@ -60,26 +62,33 @@ export async function waitForElement(
   while (state.now() < deadline) {
     let handle;
     try {
-      handle = await resolveHandle(selector);
+      handle = await beforeDeadline(resolveHandle(selector), deadline, (late) =>
+        releaseHandle(late.objectId, late.sessionId),
+      );
     } catch (err) {
-      if (err instanceof ElementResolutionError && err.kind === "transient") {
+      if (isRetryableWaitError(err)) {
         await state.sleep(300);
-        continue; // not found / not ready yet — keep polling.
+        continue; // not found yet, or a navigation replaced the frame — keep polling.
       }
       throw err; // permanent (bad selector / ambiguous) or unknown error — fail loud.
     }
+    if (handle === TIMED_OUT) return false;
     try {
       if (!visible) return true;
-      const response = await cdp(
-        "Runtime.callFunctionOn",
-        {
-          functionDeclaration: visibilityFn,
-          objectId: handle.objectId,
-          returnByValue: true,
-          awaitPromise: false,
-        },
-        handle.sessionId,
+      const response = await beforeDeadline(
+        cdp(
+          "Runtime.callFunctionOn",
+          {
+            functionDeclaration: visibilityFn,
+            objectId: handle.objectId,
+            returnByValue: true,
+            awaitPromise: false,
+          },
+          handle.sessionId,
+        ),
+        deadline,
       );
+      if (response === TIMED_OUT) return false;
       if (response.result?.value) return true;
     } catch {
       // visibility check failed (element raced away); treat as not-ready, keep polling.
@@ -89,6 +98,49 @@ export async function waitForElement(
     await state.sleep(300);
   }
   return false;
+}
+
+const TIMED_OUT: unique symbol = Symbol("timed out");
+
+/**
+ * Not found yet, or a navigation replaced the frame or document mid-resolution.
+ * Session loss is not included: the tab is gone and waiting cannot bring it back.
+ */
+function isRetryableWaitError(error: unknown): boolean {
+  return (
+    (error instanceof ElementResolutionError && error.kind === "transient") ||
+    isFrameLifecycleError(error) ||
+    isExecutionContextLostError(error)
+  );
+}
+
+/**
+ * Settle with TIMED_OUT once the deadline passes instead of waiting on a slow
+ * CDP call. The call keeps running; onLate disposes of a result that arrives
+ * after the wait has given up, such as a handle that must be released.
+ */
+async function beforeDeadline<T>(
+  pending: Promise<T>,
+  deadline: number,
+  onLate?: (value: T) => unknown,
+): Promise<T | typeof TIMED_OUT> {
+  let settled = false;
+  const timer = state
+    .sleep(Math.max(0, deadline - state.now()))
+    .then((): typeof TIMED_OUT => TIMED_OUT);
+  const result = await Promise.race([
+    pending.finally(() => {
+      settled = true;
+    }),
+    timer,
+  ]);
+  if (result === TIMED_OUT && !settled) {
+    pending.then(
+      (value) => onLate?.(value),
+      () => {},
+    );
+  }
+  return result;
 }
 
 /**
