@@ -350,6 +350,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "tdd-workflow": {
+      "commit": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "computedHash": "b5cde94f6a19940d9c49da2f2118c625706a9f39fe822c992455a40e2453d1ea",
+      "skillPath": "skills/tdd-workflow/SKILL.md",
+      "source": "affaan-m/ecc",
+      "sourceType": "github"
+    },
     "teach": {
       "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
       "computedHash": "6bc7be78af568fde6118b80731e3499ce6a7ee031ecb8c135218dbb26406dee0",
