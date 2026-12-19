@@ -23,3 +23,4 @@ Append-only. Newest entries at the bottom.
 - Added frontmatter to seven older pages (ego-browser-skill-command, local-runtime-development, native-bindings-api and the four native-*-requirement pages). native-permission-grant-requirement verified at 614bf69; the other six still need a review against their sources.
 - 2026-12-19: reviewed ego-browser-skill-command, local-runtime-development, native-bindings-api and the dialog, snapshot and SDK-lifecycle requirement pages against the code commits since their last edit; prose still holds, verified at a3c6641.
 - 2026-12-19: ego-browser-skill-command now notes that a platform marker may name several platforms.
+- 2026-12-19: browser-permissions verified at ba61a33; its only source change was the verified_at line of native-permission-grant-requirement.
